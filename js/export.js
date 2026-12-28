@@ -1,0 +1,6 @@
+/* ---- export ---- */
+async function exportIt(kind){const el=$('#report'),z=el.style.zoom;busy(true);try{el.style.zoom=1;await FONTS();await new Promise(r=>setTimeout(r,300));
+ const cv=await html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false,width:1054,height:Math.max(1492,el.scrollHeight)}),nm=(CUR.meta.brand+'_'+CUR.meta.campaign).replace(/[^\p{L}\p{M}\p{N}]+/gu,'_');
+ if(kind==='png'){const b=await new Promise(r=>cv.toBlob(r));if(!b)throw new Error('image is too large for this browser');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);}
+ else{const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});const pw=cv.width,ph=Math.round(pw*297/210),n=Math.max(1,Math.ceil(cv.height/ph-.02));for(let i=0;i<n;i++){const k=document.createElement('canvas');k.width=pw;k.height=ph;const x=k.getContext('2d');x.fillStyle='#faf8f3';x.fillRect(0,0,pw,ph);x.drawImage(cv,0,-i*ph);if(i)pdf.addPage();pdf.addImage(k.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);}pdf.save(nm+'.pdf');}
+ toast(kind.toUpperCase()+' downloaded');}catch(e){console.error(e);toast('Export failed: '+e.message,'e');}el.style.zoom=z;busy(false);}

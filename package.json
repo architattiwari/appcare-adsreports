@@ -1,0 +1,2 @@
+{"name":"appcare-reports","version":"1.0.0","private":true,
+ "scripts":{"start":"python3 -m http.server 8080","test":"node --test tests/core.test.js","test:e2e":"python3 tests/e2e.py ."}}

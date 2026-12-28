@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Marketing Reports</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<aside id="side"><div class="app"><span class="mark">pm</span><h1>Performance Marketing Reports</h1></div>
+<button id="newBtn" class="btn pri">+ New Report</button><input id="q" type="search" aria-label="Search reports" placeholder="Search brand or campaign…">
+<div class="hl">History</div><div id="hist"></div><button id="clearAll" class="btn ghost">Clear all history</button></aside>
+<main id="main"><div id="view"></div></main>
+<div id="load"><div class="spin"></div><span>Processing file…</span></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/xlsx.min.js"></script>
+<script src="vendor/chart.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/core.js"></script>
+<script src="js/util.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/history.js"></script>
+<script src="js/import.js"></script>
+<script src="js/form.js"></script>
+<script src="js/report.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body></html>
